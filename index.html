@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f4">
+<title>实证方法精讲｜合成控制法 SCM</title>
+<meta name="description" content="合成控制法从反事实构造、识别条件、实证诊断到方法演进的系统精讲。">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']],processEscapes:true,tags:'ams'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},startup:{typeset:false}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+<style>
+:root{--bg:#f5f7f4;--paper:#fff;--ink:#1c3040;--sub:#506370;--muted:#7c8b91;--navy:#17394d;--teal:#4f827d;--tealbg:#eaf2ee;--bluebg:#edf2f5;--sand:#f5f1e8;--line:#dce5e1;--shadow:0 18px 48px rgba(24,52,66,.08);--w:900px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.92 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.progress{position:fixed;z-index:99;inset:0 0 auto;height:3px;background:#e6ece8}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--teal),#9bbab0)}
+header{position:sticky;top:0;z-index:50;background:rgba(245,247,244,.9);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:auto;padding:11px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--navy)}.brand b{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--navy);color:white;font:16px Georgia;margin-right:8px}
+.actions{display:flex;gap:8px}.actions a,.actions button{border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--sub);padding:7px 12px;font:12px inherit;text-decoration:none;cursor:pointer}
+.hero{padding:78px 25px 65px;background:radial-gradient(circle at 85% 20%,rgba(89,142,132,.18),transparent 25%),radial-gradient(circle at 8% 100%,rgba(38,77,97,.10),transparent 30%),linear-gradient(135deg,#fafbf8,#eaf0ed 70%,#e9eff1);border-bottom:1px solid var(--line)}
+.hero-in{max-width:1100px;margin:auto}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.2em;color:var(--teal);text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:32px;height:1px;background:var(--teal);vertical-align:middle;margin:0 10px 3px 0}
+h1{font:600 clamp(38px,6vw,68px)/1.16 Georgia,"Songti SC",serif;color:var(--navy);letter-spacing:-.035em;margin:24px 0 16px}h1 span{display:block;color:var(--teal);font-size:.48em;letter-spacing:.02em;margin-top:14px}
+.deck{max-width:700px;font-size:17px;color:var(--sub);margin:0}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:27px}.pills span{font-size:10px;color:var(--sub);border:1px solid #cbdad4;border-radius:99px;padding:5px 11px;background:#ffffff80}
+.hero-foot{margin-top:42px;font-size:10px;color:var(--muted);letter-spacing:.17em;text-transform:uppercase}
+.shell{max-width:1200px;margin:auto;padding:48px 25px 90px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:48px}
+aside{position:relative}.tocbox{position:sticky;top:83px;max-height:calc(100vh - 100px);overflow:auto}.toc-title{font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.17em;margin-bottom:12px}.toc{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}.toc a{display:block;padding:6px 10px 6px 14px;border-left:2px solid transparent;margin-left:-1px;color:var(--muted);font-size:11px;line-height:1.55;text-decoration:none}.toc a.active{border-left-color:var(--teal);color:var(--navy);font-weight:800;background:linear-gradient(90deg,#e8f0ec,transparent)}
+article{min-width:0;max-width:var(--w)}#content{background:transparent}
+article h1,article h2,article h3,article h4{color:var(--navy);line-height:1.45}article h2{font:650 29px/1.35 Georgia,"Songti SC",serif;letter-spacing:-.02em;margin:70px 0 22px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:90px}article h2:before{content:"FIELD NOTE  /  ";font:800 9px sans-serif;letter-spacing:.15em;color:var(--teal);display:block;margin-bottom:9px}article h3{font-size:19px;margin:32px 0 10px}article h4{font-size:15px;margin:23px 0 8px}article p{margin:0 0 16px;color:var(--sub)}article strong{color:var(--navy)}article em{color:#395b62}article ul,article ol{padding-left:1.45em;color:var(--sub);margin:10px 0 22px}article li{padding-left:4px;margin:5px 0}
+article blockquote{margin:24px 0;padding:19px 23px;background:var(--tealbg);border:1px solid #d7e5df;border-left:3px solid var(--teal);border-radius:13px;color:var(--navy)}article blockquote p{color:var(--navy);margin:0}article blockquote strong{color:var(--teal)}
+article table{border-collapse:collapse;width:100%;min-width:570px;font-size:12px;line-height:1.7;background:#fff;margin:18px 0 25px}article thead th{background:var(--navy);color:#fff;text-align:left;padding:12px}article td{padding:11px 12px;border-bottom:1px solid #e7eeea;color:var(--sub);vertical-align:top}article tbody tr:nth-child(even){background:#f4f7f5}article .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:18px 0 25px}
+article .math{overflow-x:auto;text-align:center;padding:19px 14px;margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 18px rgba(24,52,66,.035)}mjx-container[display="true"]{margin:9px 0!important;overflow-x:auto;overflow-y:hidden;max-width:100%}
+article code{font-size:.88em;background:#edf2ef;padding:2px 5px;border-radius:4px;color:#315d5a}
+article hr{border:0;border-top:1px solid var(--line);margin:35px 0}
+article .callout{background:var(--bluebg);border:1px solid #dce6eb;border-left:3px solid var(--navy-2);border-radius:13px;padding:19px 22px;margin:23px 0}
+article .callout p:last-child{margin-bottom:0}article .callout.teal{background:var(--tealbg);border-color:#d7e5df;border-left-color:var(--teal)}article .callout.sand{background:var(--sand);border-color:#ebe2d2;border-left-color:#a98b56}
+.timeline{border-left:1px solid #c8d8d1;margin:24px 0 32px;padding-left:23px}.timeline .item{position:relative;margin:0 0 24px}.timeline .item:before{content:"";position:absolute;left:-29px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--bg),0 0 0 5px #b7ccc3}.timeline .year{font-size:10px;letter-spacing:.15em;color:var(--teal);font-weight:850}.timeline h4{margin:4px 0 6px}.timeline p{font-size:13px;margin:0}
+#content>p:first-of-type{font-size:17px;line-height:1.95}
+.footer{margin-top:65px;padding-top:25px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.footer b{font:25px Georgia;color:var(--teal);display:block}
+.mobile-toc{display:none}.mobile-toc summary{cursor:pointer;list-style:none;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.08em}.mobile-toc summary::-webkit-details-marker{display:none}.mobile-toc .toc{margin:10px 0 24px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.no-math article .math{font:12px/1.7 ui-monospace,monospace;text-align:left;color:#53656d;white-space:pre-wrap;overflow-wrap:anywhere}.back{position:fixed;right:22px;bottom:22px;width:43px;height:43px;border-radius:50%;border:1px solid var(--line);background:#fffffff0;color:var(--navy);box-shadow:var(--shadow);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}.back.show{opacity:1;pointer-events:auto}
+#fallback{display:none;color:#98594d;font-size:12px}.no-math #fallback{display:block}
+@media(max-width:900px){.shell{grid-template-columns:180px minmax(0,1fr);gap:28px}}
+@media(max-width:700px){.mobile-toc{display:block;margin:0 0 24px}body{font-size:15px}.bar{padding:9px 15px}.brand{font-size:9px}.hero{padding:55px 20px 48px}.deck{font-size:15px}.shell{display:block;padding:28px 18px 65px}aside{display:none}article h2{font-size:25px;margin-top:55px}article h3{font-size:18px}article .math{padding:15px 8px}mjx-container{font-size:90%!important}.back{right:14px;bottom:14px}}
+@media print{header,aside,.progress,.back,.actions{display:none!important}.hero{background:white;padding:25px 0}.shell{display:block;padding:15px 0}.shell article{max-width:none}body{background:white}.math,blockquote,.callout{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<header><div class="bar"><div class="brand"><b>S</b>EMPIRICAL METHODS / FIELD NOTES</div><div class="actions"><a href="#s1">开始阅读</a><button onclick="window.print()">打印 / 保存 PDF</button></div></div></header>
+<section class="hero"><div class="hero-in">
+<div class="eyebrow">实证方法精讲 · Causal Inference</div>
+<h1>合成控制法<span>Synthetic Control Method</span></h1>
+<p class="deck">从反事实构造到方法演进。理解 SCM 如何产生、如何识别、如何检验，以及为什么它不断与 DID、潜在因子模型和现代统计推断结合。</p>
+<div class="pills"><span>起源与基本原理</span><span>识别条件与实证诊断</span><span>方法演进与前沿拓展</span></div>
+<div class="hero-foot">A guided reading · From fundamentals to extensions</div>
+</div></section>
+
+<div class="shell">
+<aside id="contents"><div class="tocbox"><div class="toc-title">ON THIS PAGE / 章节目录</div><ol class="toc" id="toc">
+<li><a href="#intro">引言：为什么需要 SCM</a></li><li><a href="#s1">01 · 起源</a></li><li><a href="#s2">02 · 基本原理</a></li><li><a href="#s3">03 · 适用问题</a></li><li><a href="#s4">04 · 识别条件</a></li><li><a href="#s5">05 · 实证诊断与推断</a></li><li><a href="#s6">06 · 实际应用细节</a></li><li><a href="#s7">07 · 理论演进</a></li><li><a href="#s8">08 · 方法结合</a></li><li><a href="#s9">09 · 方法选择</a></li><li><a href="#s10">10 · 总结</a></li><li><a href="#refs">延伸阅读</a></li>
+</ol></div></aside>
+<article>
+<details class="mobile-toc"><summary>章节导航 / CONTENTS</summary><ol class="toc">
+<li><a href="#intro">引言：为什么需要 SCM</a></li><li><a href="#s1">01 · 起源</a></li><li><a href="#s2">02 · 基本原理</a></li><li><a href="#s3">03 · 适用问题</a></li><li><a href="#s4">04 · 识别条件</a></li><li><a href="#s5">05 · 实证诊断与推断</a></li><li><a href="#s6">06 · 实际应用细节</a></li><li><a href="#s7">07 · 理论演进</a></li><li><a href="#s8">08 · 方法结合</a></li><li><a href="#s9">09 · 方法选择</a></li><li><a href="#s10">10 · 总结</a></li><li><a href="#refs">延伸阅读</a></li>
+</ol></details>
+<div id="content">
+<div class="callout teal" id="intro"><strong>为什么需要合成控制法？</strong><p>因果推断的核心问题，是构造一个可靠的反事实。某个城市实施政策之后，我们只能观察到它的实际发展轨迹，却无法同时观察它在没有实施政策时会如何发展。SCM 不再寻找一个现成的对照对象，而是利用多个未受处理影响的对象，按照一定权重组合形成一个虚拟对照对象。</p></div>
+
+<h2 id="s1">一、SCM 的起源：从一个特殊的政策评估问题开始</h2>
+
+### 1. 最初要解决什么问题？
+
+SCM 的经典起源可以追溯到 Abadie 和 Gardeazabal（2003）的研究：*The Economic Costs of Conflict: A Case Study of the Basque Country.*
+
+研究者希望评估恐怖主义冲突对西班牙巴斯克地区经济发展的影响。这里存在一个特殊问题：巴斯克地区具有自身独特的经济、产业和社会结构，很难直接找到一个能够代表其未受到冲突影响时经济发展状况的地区。
+
+研究者由此提出：能不能从其他未受到冲突影响的西班牙地区中，选择若干地区，按照不同权重加权组合，使其在冲突发生之前尽可能接近巴斯克地区？这个组合形成的虚拟地区，就是合成控制对象。
+
+研究发现，恐怖主义冲突发生后，巴斯克地区的人均 GDP 相对于合成控制地区出现了明显下降。
+
+### 2. 从案例研究发展为规范的计量方法
+
+2010年，Abadie、Diamond 和 Hainmueller 在 *Journal of the American Statistical Association* 发表 *Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program.*
+
+该研究评估加利福尼亚州烟草控制政策的影响，进一步系统化了 SCM 的权重构造、预测变量匹配和安慰剂检验方法。研究者利用其他州的烟草消费数据构造合成加利福尼亚州，比较政策实施后真实加利福尼亚州与合成对象之间的差距。
+
+> **关键区分：** 2003年的研究是合成控制思想的重要起源，2010年的研究则进一步建立了经典 SCM 的系统方法框架。SCM 并不是为了替代所有传统回归方法，而是为了解决一个特定问题：当处理对象数量较少，传统对照组难以提供可信反事实时，如何构造更有可比性的对照对象。
+
+<h2 id="s2">二、基本原理：SCM 如何构造反事实？</h2>
+
+### 1. 三个基本概念
+
+假设我们研究某项政策对城市经济发展的影响。
+
+- **处理对象（Treated Unit）：** 实际接受政策的城市。
+- **供体池（Donor Pool）：** 未接受该政策、能够作为候选对照的其他城市。
+- **合成控制对象（Synthetic Control Unit）：** 从供体池中选择若干城市，按照一定权重组合形成的虚拟城市。
+
+例如，某城市实施了数字经济试点政策，我们从其他未实施政策的城市中选择若干城市，按照50%、30%、20%的权重组合。最终得到的虚拟城市，就是合成控制对象。供体池中的城市不一定都获得正权重，经典 SCM 允许部分城市的权重为零。
+
+### 2. 权重是如何确定的？
+
+SCM 的关键是寻找一组权重，使合成对象在政策实施之前尽可能接近真实处理对象。经典 SCM 对权重施加两个约束：
+
+<div class="math">$$w_j\geq 0$$</div>
+<div class="math">$$\sum_{j=2}^{J+1}w_j=1$$</div>
+
+这意味着合成对象是供体对象的加权平均。经典 SCM 的优化目标可以表示为：
+
+<div class="math">$$W^*=\underset{W\in\mathcal W}{\arg\min}\;(X_1-X_0W)'V(X_1-X_0W)$$</div>
+<div class="math">$$\mathcal W=\left\{W:\;w_j\geq0,\ \sum_jw_j=1\right\}$$</div>
+
+其中，$X_1$ 表示处理对象的事前特征，$X_0$ 表示供体对象的事前特征矩阵，$W$ 为供体对象的权重向量，$V$ 为不同预测变量的相对重要性矩阵。
+
+> **不要混淆两类权重：** W 决定哪些城市参与合成，以及各自贡献多少；V 决定哪些预测变量在匹配过程中更加重要。实际应用中，V 通常需要结合处理前结果变量的预测表现进行选择，而不是由研究者随意指定。
+
+### 3. 如何计算政策效应？
+
+政策实施之前，处理对象和合成对象的结果变量应该尽可能接近。政策实施之后，如果两者出现明显差距，就可以将这一差距作为政策效应的估计。
+
+$Y_{1t}(0)$ 表示处理对象在没有接受政策时的潜在结果。由于政策实施后，这个结果无法直接观察，我们利用合成控制对象估计：
+
+<div class="math">$$\widehat{Y}_{1t}(0)=\sum_{j=2}^{J+1}w_j^*Y_{jt}$$</div>
+
+于是，政策处理效应为：
+
+<div class="math">$$\widehat{\tau}_{1t}=Y_{1t}-\sum_{j=2}^{J+1}w_j^*Y_{jt}$$</div>
+
+如果需要概括整个处理后时期的平均效应，可以进一步计算：
+
+<div class="math">$$\widehat{ATT}=\frac{1}{T_1}\sum_{t=T_0+1}^{T}\widehat{\tau}_{1t}$$</div>
+
+但平均效应不能替代动态效应分析。政策效果可能随时间变化，因此通常还应报告逐期处理效应。
+
+<h2 id="s3">三、SCM 适合研究什么问题？</h2>
+
+### 1. 典型适用场景
+
+<div class="table-wrap"><table><thead><tr><th>研究情形</th><th>典型研究问题</th></tr></thead><tbody>
+<tr><td>单个城市政策</td><td>某项试点政策对城市经济发展的影响</td></tr>
+<tr><td>地区重大冲击</td><td>外部冲突对某地区经济发展的影响</td></tr>
+<tr><td>国家层面政策</td><td>某国实施改革后的经济增长效应</td></tr>
+<tr><td>区域制度改革</td><td>特定地区制度改革对创新活动的影响</td></tr>
+<tr><td>企业重大事件</td><td>某家企业重大治理改革的经营影响</td></tr>
+</tbody></table></div>
+
+这些问题有一个共同特点：处理对象具有一定特殊性，传统方法难以找到一个足够可信的对照对象。
+
+### 2. 需要什么样的数据？
+
+1. 一个或少数处理对象。
+2. 多个未接受处理的候选供体对象。
+3. 较长的处理前观测时期。
+4. 明确的处理发生时间。
+5. 处理前后口径一致的结果变量。
+6. 足够的信息用于比较处理对象与供体对象。
+
+其中，处理前时期尤其重要。SCM 需要利用历史信息构造合成对象。如果只有一两个处理前时期，就很难判断合成对象是否真正复现了处理对象的历史变化。
+
+### 3. 什么情况下不适合直接使用经典 SCM？
+
+- 大量个体同时接受处理，且不存在明确的单一处理对象。
+- 政策分批实施，不同对象的处理时间不同。
+- 处理前拟合很差，供体池无法提供合理的加权组合。
+- 供体对象受到相同政策或明显的政策溢出影响。
+- 处理对象在政策实施后同时受到其他重大冲击。
+
+这些情况并不意味着合成控制思想完全不能使用，而是需要进一步考虑方法扩展。
+
+<h2 id="s4">四、识别条件：使用 SCM 需要满足哪些前提？</h2>
+
+SCM 能够构造一个看起来非常接近的合成对象，但这并不意味着处理后差距必然就是政策效应。真正的问题是：这个合成对象能否代表处理对象在没有接受政策时的发展轨迹？
+
+### 1. 不存在提前反应
+
+政策正式实施之前，处理对象不能已经因为预期政策而改变行为。如果企业、城市或地区提前调整了投资、生产和资源配置，处理前数据就可能已经受到政策影响。
+
+### 2. 供体对象没有受到处理
+
+供体池中的对象必须能够代表未处理状态。如果供体对象也受到同一政策影响，或者受到处理对象的明显溢出影响，就不能继续将其简单视为未处理对照。
+
+### 3. 处理前具有较好的拟合
+
+如果合成对象无法复现处理对象的历史结果轨迹，那么处理后两者的差距就可能来自原有差异，而不是政策本身。
+
+### 4. 供体池能够覆盖处理对象的特征空间
+
+经典 SCM 的非负权重与权重和为1的约束意味着，合成对象只能处于供体对象构成的凸包之内。如果处理对象的经济结构、产业基础或历史发展水平与所有供体都相差很大，就很难通过加权平均实现良好拟合。
+
+### 5. 不存在处理对象独有的同期冲击
+
+如果政策实施时，处理对象同时发生了其他重大事件，就很难区分两种冲击的影响。例如，某城市实施产业政策的同时，恰好发生重大基础设施建设，仅凭处理后差距无法区分两者的独立影响。
+
+### 6. 未处理结果生成机制具有一定稳定性
+
+处理前的相似性之所以能够帮助预测处理对象的反事实，是因为处理前后影响结果的基础关系需要具有一定稳定性。特别是在潜在因子模型的解释下，处理对象与供体对象的未处理特征及其时间变化关系，需要能够通过处理前信息得到合理逼近。
+
+> **重要辨析：** 经典 SCM 不要求直接满足传统 DID 意义上的平行趋势假设，但也不意味着它不需要识别假设。它依赖处理前结果轨迹与特征匹配，以及未处理结果生成机制的稳定性。
+
+### 7. SCM 的适用条件不等于识别成立的证明
+
+处理前拟合良好，并不能证明不存在未观测混淆因素；空间安慰剂检验通过，也不能证明不存在处理对象独有的同期冲击。这些检验提供的是不同维度的证据，而因果解释最终仍然依赖研究设计和实际背景。
+
+<h2 id="s5">五、实证诊断与统计推断：如何判断 SCM 是否真正有效？</h2>
+
+SCM 与普通回归有一个重要区别：它不是估计一个回归系数，再通过常规标准误和 t 检验判断显著性，而是先构造一个反事实，再比较真实处理对象与合成控制对象之间的差距。
+
+因此，SCM 的实证检验不能只看政策实施后的两条曲线是否分开，而要依次回答三个问题：
+
+1. 合成控制对象在政策实施之前是否足够接近真实处理对象？
+2. 政策实施之后出现的差距是否具有特殊性？
+3. 估计结果是否依赖特定供体、预测变量或模型设定？
+
+### 5.1 第一关：处理前拟合是否足够好？
+
+这是使用经典 SCM 最先需要检查的内容。如果合成控制对象连处理对象过去的发展轨迹都无法复现，就很难相信它能够代表处理对象未来未接受政策时的状态。
+
+**（1）首先看趋势图**
+
+将真实处理对象与合成控制对象的结果变量放在同一张图中，重点观察政策实施之前的走势。理想情况下，两条曲线应当高度接近，不仅平均水平接近，而且不同年份的变化方向和幅度也应当比较一致。
+
+**（2）再看处理前 RMSPE**
+
+均方根预测误差（Root Mean Squared Prediction Error，RMSPE）衡量真实处理对象与合成对象之间的平均拟合偏差。
+
+<div class="math">$$RMSPE_{\mathrm{pre}}=\sqrt{\frac{1}{T_0}\sum_{t=1}^{T_0}\left(Y_{1t}-\widehat{Y}_{1t}(0)\right)^2}$$</div>
+
+其中，$Y_{1t}$ 为处理对象的实际结果，$\widehat{Y}_{1t}(0)$ 为合成控制对象的结果，$T_0$ 为处理前观测期数。
+
+RMSPE 越小，通常说明处理前拟合越好。但 RMSPE 没有适用于所有研究的统一合格阈值。GDP、专利数量和企业生产率的量纲与波动范围不同，不能直接使用相同的数值标准。不能只报告 RMSPE 数值，还要结合结果变量的总体波动、趋势图以及预测变量平衡情况判断。
+
+**（3）检查预测变量平衡**
+
+将真实处理对象与合成控制对象的处理前协变量进行对比，例如经济发展水平、产业结构、人口规模、教育水平等。如果结果变量拟合很好，但关键经济特征差异明显，就需要进一步检查预测变量选择和权重构造。
+
+> 处理前拟合良好是使用经典 SCM 的重要依据，但它不是因果识别成立的充分条件。
+
+### 5.2 第二关：政策实施后是否出现明显差距？
+
+处理前拟合完成后，才进入政策效应分析。逐期处理效应为：
+
+<div class="math">$$\widehat{\tau}_{t}=Y_{1t}-\widehat{Y}_{1t}(0)$$</div>
+
+如果政策实施后，真实处理对象与合成控制对象逐渐出现明显差距，就说明实际结果偏离了根据处理前信息构造的反事实。
+
+进一步可以计算处理后的平均效应：
+
+<div class="math">$$\widehat{ATT}=\frac{1}{T_1}\sum_{t=T_0+1}^{T}\widehat{\tau}_{t}$$</div>
+
+建议同时报告两张图：结果轨迹图（真实处理对象与合成控制对象的实际发展路径）和差距图（Gap Plot，每一期真实处理对象与合成控制对象之间的差值）。
+
+差距图尤其重要，因为它能够直观展示政策效应的动态变化。需要关注政策实施之前差距是否围绕零值波动，政策实施之后差距是否开始出现系统性变化，效应是立即出现还是经过一段时间才逐渐形成，以及效应是否持续、是否存在反转。
+
+**政策实施后两条曲线出现差距，只是估计结果，不是统计显著性的证明，更不是因果关系成立的充分证据。**
+
+### 5.3 第三关：空间安慰剂检验——真实处理对象的效应是否足够特殊？
+
+这是经典 SCM 最具代表性的推断方法。它要回答的问题是：如果把供体池中的其他城市也假装成接受了政策的处理对象，它们是否同样会出现类似的处理后差距？
+
+具体步骤：
+
+1. 将供体池中的某一个城市假设为处理对象。
+2. 从它的供体池中剔除该城市及真实处理对象。
+3. 使用其他未处理城市重新构造它的合成控制对象。
+4. 保持相同的政策时间，计算其处理前后差距。
+5. 对供体池中的城市重复上述操作。
+6. 将真实处理对象的结果与这些虚假处理对象的结果进行比较。
+
+如果真实处理对象的政策后偏离明显大于绝大多数安慰剂对象，说明真实估计结果具有较强的特殊性。
+
+**为什么需要使用处理后与处理前拟合误差的比值？**
+
+因为不同城市的处理前拟合质量并不相同。有些城市本来就很难找到合适的合成控制对象，如果直接比较政策后差距，可能把原本的拟合误差误认为政策效应。
+
+因此，Abadie、Diamond 和 Hainmueller（2010）提出使用处理后与处理前均方预测误差的比值进行比较。
+
+<div class="math">$$MSPE_{\mathrm{pre},j}=\frac{1}{T_0}\sum_{t=1}^{T_0}\left(Y_{jt}-\widehat{Y}_{jt}(0)\right)^2$$</div>
+<div class="math">$$MSPE_{\mathrm{post},j}=\frac{1}{T_1}\sum_{t=T_0+1}^{T}\left(Y_{jt}-\widehat{Y}_{jt}(0)\right)^2$$</div>
+
+构造：
+
+<div class="math">$$R_j=\frac{MSPE_{\mathrm{post},j}}{MSPE_{\mathrm{pre},j}}$$</div>
+
+这个比值越大，说明处理对象政策实施后的偏离程度，相对于其处理前拟合误差越明显。
+
+**经验 P 值的计算：**
+
+<div class="math">$$\widehat p=\frac{1+\sum_{j=2}^{J+1}\mathbb{I}(R_j\geq R_1)}{J+1}$$</div>
+
+其中，$R_1$ 为真实处理对象的比值，$J$ 为参与比较的安慰剂对象数量。如果真实处理对象的比值在所有对象中最大，则经验 P 值为 $1/(J+1)$。
+
+> 例如，真实处理对象之外有19个供体城市，那么总共比较20个对象，最小可达到的经验 P 值为 $1/20=0.05$。供体池数量直接限制了这种排序检验能够达到的最小 P 值。
+>
+> 部分安慰剂对象本身的处理前拟合非常差。研究者可以依据事先明确的拟合标准，剔除这些不具有可比性的安慰剂对象，但必须报告筛选规则、剔除数量，并说明结果是否依赖这一处理。
+>
+> 安慰剂排序并不自动等同于随机实验中的精确随机化检验。其统计解释取决于处理分配机制及相应的可交换性等条件。
+
+### 5.4 第四关：时间安慰剂检验——虚假政策时间是否也能得到类似结果？
+
+空间安慰剂检验改变的是处理对象，时间安慰剂检验改变的是处理发生时间。
+
+假设真实政策在2015年实施，可以将2012年或2013年设置为虚假政策时间，重新估计合成控制对象。构造虚假处理时点的合成控制权重时，只能使用虚假处理时间之前的信息。随后观察虚假政策实施后、真实政策实施前的差距。
+
+如果虚假政策时间也出现与真实政策类似的明显差距，就需要警惕原本存在的趋势变化、历史结构性冲击以及模型本身的拟合问题。
+
+如果虚假时点没有出现类似结果，而真实时点出现明显变化，则有助于增强结果的可信度。时间安慰剂尤其适合处理前观测期较长的研究。
+
+> **两类安慰剂不能互相替代：** 空间安慰剂检验真实处理对象的效应是否区别于其他对象；时间安慰剂检验效应是否可能在真实政策实施之前就已经出现。
+
+### 5.5 第五关：留一法——结果是否被某一个供体城市主导？
+
+经典 SCM 通过多个供体对象加权构造合成控制对象。如果其中某一个城市获得了非常高的权重，那么研究结果可能高度依赖这个城市。
+
+留一法（Leave-one-out）就是逐一剔除获得正权重的供体对象，重新构造合成控制对象，再观察政策效应是否发生明显变化。
+
+例如，基准模型中城市B的权重为70%；剔除城市B后，重新估计合成控制对象。如果政策效应的方向、幅度和动态走势发生明显变化，说明基准结果对城市B存在较强依赖。
+
+留一法并不要求所有结果完全一致。关键是判断研究结论是否被单一供体对象主导。
+
+还可以利用权重集中度进行辅助判断：
+
+<div class="math">$$HHI=\sum_jw_j^2$$</div>
+
+进一步计算有效供体数量：
+
+<div class="math">$$N_{\mathrm{eff}}=\frac{1}{HHI}$$</div>
+
+有效供体数量越低，意味着合成对象越依赖少数几个供体。这只是描述性诊断，不存在统一的合格阈值，也不能仅凭权重集中就认定模型不可靠。
+
+### 5.6 第六关：统计推断——SCM 有没有标准误和置信区间？
+
+传统 OLS 回归通常报告标准误、t 值和 P 值，但经典 SCM 的核心估计对象是一个由供体加权构造的反事实，其不确定性来源与普通回归并不完全相同。因此，不能简单地认为只要计算了政策后差距，就能直接套用常规 OLS 标准误。
+
+经典 SCM 常用的空间安慰剂排序检验，提供了一种比较真实处理对象与虚假处理对象的推断方式。但它受到供体数量、处理分配机制和检验假设的限制。
+
+**第一，预测区间（Prediction Intervals）。**
+
+Cattaneo、Feng 和 Titiunik（2021）提出 SCM 的条件预测区间方法。其核心是同时考虑两类不确定性：处理前信息有限导致合成权重估计存在不确定性；政策实施后，未处理潜在结果本身存在无法观测的随机波动。该方法通过构造反事实结果的预测区间，进一步量化处理效应的不确定性。
+
+**第二，scpi 统计工具包。**
+
+Cattaneo、Feng、Palomba 和 Titiunik（2025）进一步介绍了 `scpi` 软件包，提供 Python、R 和 Stata 实现。它不仅支持不同的合成控制点估计与预测方法，也提供相应的预测区间和不确定性量化工具。
+
+> 预测区间是对未处理反事实结果不确定性的量化，进而可以转化为处理效应区间；它不等于传统 OLS 回归中直接计算出来的标准误。
+
+### 5.7 最终应该汇报哪些结果？
+
+<div class="table-wrap"><table><thead><tr><th>检验内容</th><th>建议汇报结果</th><th>主要判断</th></tr></thead><tbody>
+<tr><td>处理前拟合</td><td>趋势图、RMSPE</td><td>合成对象是否接近真实对象</td></tr>
+<tr><td>协变量平衡</td><td>预测变量对比表</td><td>关键事前特征是否匹配</td></tr>
+<tr><td>政策效应</td><td>Gap Plot、动态效应</td><td>政策后差距如何变化</td></tr>
+<tr><td>空间安慰剂</td><td>安慰剂图、MSPE比值、经验P值</td><td>真实效应是否具有特殊性</td></tr>
+<tr><td>时间安慰剂</td><td>虚假时点的估计结果</td><td>是否存在提前出现的类似效应</td></tr>
+<tr><td>留一法</td><td>逐一剔除供体后的估计结果</td><td>是否依赖单一供体</td></tr>
+<tr><td>权重诊断</td><td>供体权重、有效供体数量</td><td>合成对象由谁构成</td></tr>
+<tr><td>不确定性</td><td>预测区间或适当推断结果</td><td>估计结果有多大不确定性</td></tr>
+</tbody></table></div>
+
+> **最终判断原则：** 处理前拟合良好、处理后出现合理的动态差距、空间安慰剂结果具有特殊性、时间安慰剂没有出现类似结果、留一法不显示单一供体主导，这些证据共同构成 SCM 实证结果的可信度基础。没有任何一个统计量能够单独证明 SCM 的因果识别成立。
+
+<h2 id="s6">六、实际应用中的其他重要问题</h2>
+
+### 1. 供体池不是越大越好
+
+供体池中的对象需要具有合理的可比性。如果把受到类似政策影响、存在严重溢出关系或者经济结构完全不同的对象全部纳入，反而可能降低反事实的可信度。供体池的选择必须结合研究背景和政策实施情况，不能只追求数量。
+
+### 2. 权重集中不一定是坏事
+
+如果某一个城市与处理对象高度相似，算法给它较高权重并不必然意味着模型有问题。关键是检查高权重是否有经济意义、删除该对象后结果是否稳定，以及是否存在其他合理的供体组合。
+
+### 3. 预测变量不能随意选择
+
+预测变量应当具有明确的事前理论依据。尤其要避免把政策实施后的变量放入预测变量集合，因为这些变量可能已经受到政策影响。
+
+还有一个值得注意的技术问题：Kaul 等人的研究指出，在经典 SCM 的特定设定中，同时纳入全部处理前结果变量与协变量，可能导致协变量在权重优化中失去实际作用。预测变量的组合方式需要认真考虑。
+
+### 4. 处理前窗口不是越长越好
+
+增加处理前观测期通常有助于识别历史发展轨迹，但如果早期存在结构性变化、统计口径调整或经济制度发生重大变化，过长的窗口也可能引入不具有可比性的历史信息。
+
+### 5. 注意政策实施时间与数据频率
+
+如果政策在年中实施，而研究使用年度数据，那么政策实施当年的观测可能同时包含政策前和政策后的信息。这种情况下，需要明确处理年份的定义，避免把部分处理年份简单当作完整处理后时期。
+
+### 6. 处理前拟合与样本外预测
+
+一个进一步的诊断思路，是将部分处理前时期用于权重构造，剩余时期用于检验合成对象的预测表现。如果合成对象在未参与优化的处理前时期依然能够较好复现真实对象的轨迹，就能提供额外的预测证据。但这需要足够长的处理前窗口，不能为了进行验证而牺牲过多有效信息。
+
+### 7. 处理效应具有动态性
+
+SCM 不仅可以估计一个平均处理效应，还可以逐期计算处理对象与合成对象的差距。因此，应当关注政策效应何时开始出现、效应是否逐渐扩大、是否存在短期阵痛、长期效应是否持续，以及是否出现反转。不能仅凭一个处理后平均差距，就忽略整个政策效应的动态变化。
+
+### 8. SCM 的结论能否推广？
+
+经典 SCM 首先估计的是特定处理对象的处理效应。即使一个城市的政策效应非常明显，也不能直接推断其他城市实施同样政策会产生相同效果。这是案例研究与总体平均处理效应研究之间的重要区别。
+
+<h2 id="s7">七、理论演进：经典 SCM 为什么不断发展？</h2>
+
+后续研究并不是简单地增加新的算法，而是在解决经典 SCM 使用过程中逐渐暴露出来的问题。下面按照方法发展的逻辑展开。
+
+<div class="timeline">
+<div class="item"><div class="year">2003—2010 · STAGE 01</div><h4>经典 SCM：解决少数处理对象的反事实构造问题</h4><p>经典问题：找不到一个足够相似的对照对象。方法：多个未处理对象加权组合。主要特点：非负权重、权重之和为1、依赖处理前拟合，适用于单个或少数处理对象的比较案例研究。</p></div>
+<div class="item"><div class="year">2016—2018 · STAGE 02</div><h4>放松权重限制：解决凸包约束与外推问题</h4><p>Doudchenko 和 Imbens（2016）提出更一般的合成控制框架，允许负权重、权重和不等于1及截距，并引入正则化。Amjad、Shah 和 Shen（2018）提出 Robust SCM，利用奇异值阈值分解进行降噪和矩阵补全。</p></div>
+<div class="item"><div class="year">2017 · STAGE 03</div><h4>扩展处理对象：从单个单位走向多个单位</h4><p>Xu（2017）提出 GSC，将合成控制思想与交互固定效应模型结合，通过潜在因子结构预测未处理结果。</p></div>
+<div class="item"><div class="year">2021 · STAGE 04</div><h4>处理前拟合不完美：从严格匹配到偏差修正</h4><p>Ferman 和 Pinto（2021）分析拟合不完美下的偏误及去均值 SCM；Ben-Michael、Feller 和 Rothstein（2021）提出 ASCM，利用结果模型修正剩余预测误差。</p></div>
+<div class="item"><div class="year">2021 · STAGE 05</div><h4>融合 SCM 与 DID：合成双重差分</h4><p>Arkhangelsky 等人（2021）提出 SDID，同时利用单位权重和时间权重，形成新的估计框架。</p></div>
+<div class="item"><div class="year">2021—2022 · STAGE 06</div><h4>多个处理对象与分期处理</h4><p>Abadie 和 L’Hour（2021）提出惩罚合成控制；Ben-Michael、Feller 和 Rothstein（2022）提出分期采纳下的合成控制方法，采用部分汇集权重。</p></div>
+<div class="item"><div class="year">2017—2025 · STAGE 07</div><h4>从安慰剂检验走向专门的不确定性量化</h4><p>Hahn 和 Shi（2017）讨论排序式安慰剂检验的统计性质；Cattaneo、Feng 和 Titiunik（2021）提出预测区间方法；2025年 scpi 工具包进一步整合点估计、预测与推断。</p></div>
+<div class="item"><div class="year">2026 · STAGE 08</div><h4>进一步放松假设，拓展应用边界</h4><p>不完美合成控制、分期处理推断、贝叶斯合成控制、实验设计和几何优化等方向继续拓展 SCM 的理论与应用边界。</p></div>
+</div>
+
+### 7.1 第一阶段：经典 SCM——解决少数处理对象的反事实构造问题
+
+**时间：2003—2010年。** 经典 SCM 通过多个未处理对象的加权组合构造合成对照。其主要特点是非负权重、权重之和为1、依赖处理前拟合，适用于单个或少数处理对象的比较案例研究。它的优势是权重构造透明、经济含义直观。但如果处理对象无法被供体对象的凸组合很好地逼近，怎么办？
+
+### 7.2 第二阶段：放松权重限制——解决凸包约束与外推问题
+
+**时间：2016—2018年。** 经典 SCM 要求权重非负且总和为1，因此合成对象只能位于供体对象构成的凸包之内。如果处理对象位于供体组合无法覆盖的区域，经典 SCM 就可能无法实现良好拟合。
+
+Doudchenko 和 Imbens（2016）提出更一般的合成控制估计框架，允许部分权重为负、权重之和不必等于1、引入截距项，并使用正则化控制权重和模型复杂程度。
+
+负权重意味着外推，而外推可能放大预测误差。因此，权重约束放松并不是无条件改善 SCM。拟合更好可能伴随着更强的外推风险，必须同时考虑权重稳定性和预测误差。
+
+同一时期，Amjad、Shah 和 Shen（2018）提出 Robust SCM。它利用奇异值阈值分解（Singular Value Thresholding）对数据矩阵进行降噪和补全，改善存在缺失数据、噪声较大时的反事实预测表现。
+
+### 7.3 第三阶段：扩展处理对象——从单个处理单位走向多个处理单位
+
+**时间：2017年起。** 现实中的政策往往具有更广泛的实施范围。例如，多个城市在不同年份进入数字经济试点，或者多个地区分批实施制度改革。
+
+Xu（2017）提出广义合成控制法（Generalized Synthetic Control，GSC），将合成控制思想与交互固定效应模型结合：
+
+<div class="math">$$Y_{it}(0)=\alpha_i+\delta_t+\lambda_i'f_t+\varepsilon_{it}$$</div>
+
+其中，$\alpha_i$ 为个体固定效应，$\delta_t$ 为时间固定效应，$\lambda_i$ 为个体对潜在因子的载荷，$f_t$ 为随时间变化的潜在共同因子，$\varepsilon_{it}$ 为随机扰动项。
+
+与经典 SCM 直接寻找供体加权组合不同，GSC 通过估计潜在因子结构，预测处理对象在未处理状态下的结果。它能够扩展到多个处理对象和不同处理时期，并在相应模型条件下处理传统平行趋势假设难以覆盖的时变不可观测异质性。但 GSC 并不是取消了识别假设，而是将识别基础转向交互固定效应模型及其相关条件。
+
+### 7.4 第四阶段：处理前拟合不完美——从严格匹配到偏差修正
+
+**时间：2021年前后。** 经典 SCM 强调处理前拟合质量。如果无法构造足够接近的合成对象，原始方法并不建议直接使用。但现实数据并不总能满足这一条件。
+
+**方向一：Ferman 和 Pinto（2021）——重新审视处理前拟合不完美的影响。** 他们研究了处理前拟合不完美时，经典 SCM 及相关估计量的统计性质。研究指出，在特定线性因子模型下，如果处理分配与未观测混淆因素相关，即使处理前观测期很长，处理前拟合不完美仍可能导致估计偏误。他们进一步研究去均值 SCM（Demeaned SCM），通过消除个体间稳定水平差异，在一定条件下改善估计偏误与方差，并提出相应模型检验。
+
+这项研究的重要贡献不是简单地提出一个更复杂的算法，而是提醒研究者：处理前拟合不完美不是一个单纯的图形问题，而可能直接关系到因果估计的偏误。
+
+**方向二：Ben-Michael、Feller 和 Rothstein（2021）——增强合成控制法（ASCM）。** 他们提出 ASCM，先使用经典 SCM 构造合成控制对象，再利用结果模型估计处理对象与合成对象之间尚未消除的预测变量差异，并对反事实预测进行偏差修正。
+
+<div class="math">$$\text{ASCM}=\text{SCM}+\text{Outcome-model adjustment}$$</div>
+
+其主要方案使用岭回归（Ridge Regression）控制修正程度，避免为了改善拟合而产生过度外推。ASCM 的隐含权重可以出现负值，但正则化机制会控制偏离经典 SCM 权重的程度。
+
+ASCM 不是允许研究者在处理前拟合很差的情况下直接得到可信结果。它只是通过模型修正降低拟合误差带来的偏差，仍然需要评估外推风险和模型设定的合理性。
+
+### 7.5 第五阶段：融合 SCM 与 DID——合成双重差分法（SDID）
+
+**时间：2021年。** SCM 通过供体对象的加权组合改善处理组与对照组的事前可比性；DID 则通过比较处理前后的变化差异，消除不随时间变化的个体差异和共同时间冲击。
+
+Arkhangelsky 等人（2021）提出合成双重差分法（Synthetic Difference-in-Differences，SDID）。它同时引入两种权重：单位权重，对控制组单位进行加权，使加权后的控制组在处理前更加接近处理组；时间权重，对处理前时期进行加权，使其更适合与处理后时期进行比较。
+
+SDID 不只是将 SCM 的结果与 DID 的结果简单相加，而是通过单位和时间两个维度的加权，形成新的估计框架。理解 SDID 的关键，是从只对供体对象进行加权，进一步发展到同时对单位和时间进行加权。
+
+### 7.6 第六阶段：解决多个处理对象下的权重问题
+
+**时间：2021—2022年。** 如果有多个处理对象，而且可以获得更细粒度的数据，能不能为每一个处理对象分别构造合成控制？
+
+Abadie 和 L’Hour（2021）提出惩罚合成控制估计量（Penalized Synthetic Control Estimator）。在处理对象和供体对象都较多的情况下，可能存在多个权重组合都能较好复现处理对象特征的问题，导致权重估计不唯一或不稳定。该方法通过惩罚处理对象与参与构造其合成控制的供体对象之间的两两差异，改善权重选择。
+
+随后，Ben-Michael、Feller 和 Rothstein（2022）进一步提出适用于分期处理的合成控制方法（Synthetic Controls with Staggered Adoption）。不同城市在不同年份接受政策，意味着每个处理对象拥有不同的处理前时期。研究者提出部分汇集权重（Partially Pooled SCM Weights），同时考虑每个处理对象自身的处理前拟合，以及所有处理对象整体的处理前拟合。
+
+完全独立地为每个处理对象估计权重，可能忽略整体匹配质量；完全汇集权重，又可能牺牲个体匹配质量。部分汇集的思路就是在两者之间进行权衡。
+
+### 7.7 第七阶段：从安慰剂检验到专门的不确定性量化
+
+**时间：2017—2025年。** 经典 SCM 常用空间安慰剂检验进行推断，但这一方法并不自动提供传统回归意义上的标准误和置信区间。
+
+Hahn 和 Shi（2017）进一步讨论 SCM 排序式安慰剂检验的统计性质，指出在一般重复抽样解释下，相关检验可能存在尺寸失真。这提醒研究者，不能将所有安慰剂排序 P 值直接解释为精确的随机化推断。
+
+随后，Cattaneo、Feng 和 Titiunik（2021）提出 SCM 的预测区间方法。它从反事实预测的不确定性出发，同时考虑权重估计误差和处理后随机扰动，为合成控制结果提供更加系统的不确定性量化。
+
+2025年，Cattaneo、Feng、Palomba 和 Titiunik 进一步介绍了 `scpi` 软件包，将相关点估计、预测及推断方法整合到 Python、R 和 Stata 的实现中。
+
+这一阶段的方法发展说明：SCM 的研究重点已经从如何构造反事实，逐渐扩展到如何量化反事实预测本身的不确定性。
+
+### 7.8 第八阶段：2026年的新方向——进一步放松经典假设，拓展应用边界
+
+**方向一：不完美合成控制（Imperfect Synthetic Controls，ISCM）。**
+
+Powell（2026）进一步指出，经典 SCM 所依赖的完美合成控制条件在存在非零暂时性冲击时可能无法成立。这项研究提出为所有对象构造合成控制，并利用多个对象之间的合成关系建立矩条件，进而估计政策效应。它试图将经典 SCM 对处理对象自身合成控制的依赖，拓展为利用整个样本中相互关联的合成控制信息进行识别。
+
+**方向二：分期处理下的合成控制推断。**
+
+Cao、Lu 和 Wu（2026）在 *The Econometrics Journal* 发表 *Synthetic Control Inference for Staggered Adoption.* 这项研究针对不同对象在不同时间接受政策的情形，发展了适用于分期采纳的合成控制方法。它不仅关注动态平均处理效应，还建立相应的渐近推断理论。
+
+**方向三：贝叶斯合成控制。**
+
+Ma 等人（2026）在 *Economic Modelling* 发表 *A Bayesian Synthetic Control Method via Horseshoe Priors.* 该研究将马蹄先验（Horseshoe Prior）与面板交互固定效应模型结合，用于处理多处理对象、分期处理和高维面板数据。其特点包括利用贝叶斯方法构造反事实结果的后验分布、利用稀疏先验处理高维数据中的变量选择，以及进一步分析不同对象、不同时间的异质性政策效应。它目前属于新近提出的具体方法，不应将单篇研究的模拟表现直接视为普遍优势。
+
+**方向四：从政策评估走向实验设计。**
+
+Abadie 和 Zhao（2026）提出 *Synthetic Controls for Experimental Design.* 这项工作目前以2026年2月工作论文形式发布。传统 SCM 主要是在政策已经实施之后，利用供体对象构造反事实；这项研究则进一步将合成控制思想前移到实验设计阶段：对于市场、地区等大型聚合单元，如何选择处理对象和对照对象，使两组的基线特征更加接近？它拓展了 SCM 的应用边界：事后构造反事实，进一步延伸到事前优化实验分组。
+
+**方向五：优化算法与几何理论。**
+
+Abadie 和 Shang（2026）在 arXiv 发布预印本 *Synthetic Control: An Exact Geometric Formulation.* 该研究关注经典 SCM 中预测变量权重矩阵 V 的双层优化问题，尝试从几何角度刻画不同 V 所能够产生的合成控制对象，并提出精确的几何求解方法。它表明预测变量权重选择和优化算法本身也成为方法发展的重要研究方向。该研究为2026年10月发布的预印本，尚不应与已经经过完整同行评审的成熟方法等同。
+
+### 7.9 方法演进的整体逻辑：每一种新方法究竟解决什么问题？
+
+<div class="table-wrap"><table><thead><tr><th>发展阶段</th><th>原有问题</th><th>代表方法</th><th>核心改进</th></tr></thead><tbody>
+<tr><td>经典 SCM</td><td>缺乏合适的单一对照对象</td><td>SCM</td><td>多个供体加权构造反事实</td></tr>
+<tr><td>权重放松</td><td>处理对象不在供体凸包内</td><td>Doudchenko–Imbens</td><td>允许负权重、截距等</td></tr>
+<tr><td>数据降噪</td><td>缺失数据、噪声干扰</td><td>Robust SCM</td><td>奇异值阈值分解、降噪和补全</td></tr>
+<tr><td>多处理对象</td><td>传统方法主要针对单个处理对象</td><td>GSC</td><td>交互固定效应构造反事实</td></tr>
+<tr><td>拟合不完美</td><td>处理前偏差可能带来估计偏误</td><td>Demeaned SCM、ASCM</td><td>去均值或模型偏差修正</td></tr>
+<tr><td>SCM 与 DID 融合</td><td>单一维度加权存在局限</td><td>SDID</td><td>同时进行单位和时间加权</td></tr>
+<tr><td>多对象权重</td><td>权重解可能不唯一</td><td>Penalized SCM</td><td>惩罚供体与处理对象的两两差异</td></tr>
+<tr><td>分期处理</td><td>不同处理对象具有不同处理时间</td><td>Staggered SCM</td><td>部分汇集权重、动态处理效应</td></tr>
+<tr><td>统计推断</td><td>安慰剂检验不能覆盖全部不确定性问题</td><td>Prediction Intervals、scpi</td><td>量化反事实预测的不确定性</td></tr>
+<tr><td>不完美匹配</td><td>完美合成控制可能不存在</td><td>ISCM</td><td>利用多个单位之间的合成关系</td></tr>
+<tr><td>高维与异质性</td><td>变量多、结构复杂</td><td>Bayesian SCM</td><td>结合先验收缩与潜在因子模型</td></tr>
+<tr><td>实验设计</td><td>事后匹配不能改善实验前的分组</td><td>Synthetic Control Design</td><td>将合成控制思想前移至分组设计</td></tr>
+<tr><td>优化算法</td><td>预测变量权重选择存在复杂优化问题</td><td>Exact Geometric Formulation</td><td>从几何角度刻画可行解</td></tr>
+</tbody></table></div>
+
+> 表中的方法并不是一个简单的替代关系。例如，ASCM 主要解决处理前不平衡，GSC 主要解决多个处理对象和潜在因子结构，SDID 则是独立的融合估计量。研究者应根据具体问题选择，而不是把它们理解成从旧到新的排名。
+
+<h2 id="s8">八、SCM 可以与哪些方法结合？如何选择？</h2>
+
+### 1. SCM 与 DID：构造合成双重差分
+
+代表方法：SDID。适合希望同时利用单位权重和时间权重，改善处理组与对照组事前可比性的研究。
+
+### 2. SCM 与回归：改进处理前拟合
+
+代表方法：ASCM。利用结果模型修正处理对象与合成对象之间剩余的预测误差，在拟合不足时进行偏差修正。
+
+### 3. SCM 与交互固定效应：处理潜在共同因子
+
+代表方法：GSC。通过潜在因子结构构造反事实，适用于多个处理对象及复杂面板数据。
+
+### 4. SCM 与矩阵补全、机器学习：处理高维与噪声
+
+代表方法：Robust SCM、低秩矩阵补全等。利用奇异值分解、正则化等方法提取数据中的共同结构，改善缺失数据和噪声较大的情况下的预测表现。
+
+### 5. SCM 与现代统计推断：量化不确定性
+
+代表方法：Prediction Intervals、scpi。当研究不仅需要报告点估计，还需要对反事实预测和处理效应的不确定性进行量化时，可以考虑这些方法。
+
+### 6. SCM 与贝叶斯方法：构造后验分布
+
+代表方法：Bayesian SCM、H-BSCM。利用先验分布、后验推断和稀疏化方法处理高维面板及异质性效应。
+
+### 7. SCM 与空间分析：处理供体污染和空间溢出
+
+空间分析可以帮助研究者识别供体对象之间的空间联系，判断政策是否可能通过空间关联影响供体池。但目前不存在一个可以直接套用到所有研究中的统一 SCM—空间计量模型。空间信息首先应当用于合理筛选供体对象、分析政策溢出和开展敏感性检验。
+
+> **方法结合的目的不是让模型更加复杂，而是针对原有方法的特定局限提出解决方案。**
+
+<h2 id="s9">九、如何根据研究问题选择 SCM 及其扩展方法？</h2>
+
+<div class="table-wrap"><table><thead><tr><th>研究问题</th><th>优先考虑的方法</th></tr></thead><tbody>
+<tr><td>单个处理对象，历史拟合良好</td><td>经典 SCM</td></tr>
+<tr><td>单个处理对象，处理前拟合不完美</td><td>ASCM 或去均值 SCM</td></tr>
+<tr><td>数据存在缺失、噪声较大</td><td>Robust SCM</td></tr>
+<tr><td>多个处理对象，存在潜在共同因子</td><td>GSC</td></tr>
+<tr><td>多个处理对象，权重解不唯一</td><td>Penalized SCM</td></tr>
+<tr><td>政策分批实施</td><td>Staggered SCM、GSC及相应分期处理扩展</td></tr>
+<tr><td>希望结合单位权重与时间权重</td><td>SDID</td></tr>
+<tr><td>不确定性量化要求较高</td><td>预测区间及 scpi</td></tr>
+<tr><td>高维面板、复杂潜在结构</td><td>Bayesian SCM 等</td></tr>
+<tr><td>实验前需要优化处理对象与对照对象</td><td>Synthetic Control Design</td></tr>
+</tbody></table></div>
+
+> **方法选择的核心原则：** 先判断研究问题和数据结构，再决定采用什么方法，而不是先选一个方法，再寻找适合它的研究问题。方法之间不存在简单的优劣排序。更复杂的估计方法通常也意味着更复杂的模型假设、参数选择和推断条件。
+
+<h2 id="s10">十、总结：真正理解 SCM，需要掌握什么？</h2>
+
+回顾 SCM 的发展，可以形成一条清晰的逻辑链：
+
+1. **起源：** 传统对照组难以构造，研究者需要更可信的反事实。
+2. **经典方法：** 利用多个未处理对象的加权组合，构造合成控制对象。
+3. **识别条件：** 要求合理的供体池、良好的处理前拟合，以及稳定的未处理结果生成机制。
+4. **统计诊断：** 利用 RMSPE、安慰剂检验、留一法和敏感性分析评价结果。
+5. **方法扩展：** 针对权重限制、拟合不足、多个处理对象和统计推断问题，发展出不同的扩展方法。
+6. **方法结合：** 将 SCM 与 DID、回归、交互固定效应、机器学习及现代统计推断结合。
+
+> **合成控制法的本质不是寻找一条与处理对象最相似的历史曲线，而是利用处理前的信息，构造一个能够代表处理对象未处理状态的反事实。**
+>
+> 算法可以帮助我们找到权重，但不能替我们保证反事实成立。真正决定研究可信度的，始终是研究设计、供体选择、识别条件和诊断证据。
+
+<h2 id="refs">延伸阅读：建议优先掌握的经典文献</h2>
+
+下面按照理论发展顺序排列，避免一开始就陷入过多技术细节。
+
+1. Abadie & Gardeazabal (2003). *The Economic Costs of Conflict: A Case Study of the Basque Country.*
+2. Abadie, Diamond & Hainmueller (2010). *Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program.*
+3. Doudchenko & Imbens (2016). *Balancing, Regression, Difference-in-Differences and Synthetic Control Methods: A Synthesis.*
+4. Xu (2017). *Generalized Synthetic Control Method: Causal Inference with Interactive Fixed Effects Models.*
+5. Amjad, Shah & Shen (2018). *Robust Synthetic Control.*
+6. Ferman & Pinto (2021). *Synthetic Controls with Imperfect Pre-Treatment Fit.*
+7. Ben-Michael, Feller & Rothstein (2021). *The Augmented Synthetic Control Method.*
+8. Arkhangelsky et al. (2021). *Synthetic Difference-in-Differences.*
+9. Abadie & L'Hour (2021). *A Penalized Synthetic Control Estimator for Disaggregated Data.*
+10. Cattaneo, Feng & Titiunik (2021). *Prediction Intervals for Synthetic Control Methods.*
+11. Ben-Michael, Feller & Rothstein (2022). *The Augmented Synthetic Control Method for Staggered Adoption.*
+12. Abadie (2021). *Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects.*
+13. Cattaneo et al. (2025). *scpi: Prediction Intervals and Inference for Synthetic Control Methods.*
+14. Powell (2026). *Imperfect Synthetic Controls.*
+15. Cao, Lu & Wu (2026). *Synthetic Control Inference for Staggered Adoption.*
+16. Ma et al. (2026). *A Bayesian Synthetic Control Method via Horseshoe Priors.*
+17. Abadie & Zhao (2026). *Synthetic Controls for Experimental Design.*
+18. Abadie & Shang (2026). *Synthetic Control: An Exact Geometric Formulation.*
+
+**特别推荐：** Abadie（2021）发表于 *Journal of Economic Literature* 的综述 *Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects.* 这篇文章系统讨论了 SCM 的可行性、数据要求、方法局限和扩展方向，适合作为进一步深入学习的起点。
+
+</div>
+<div class="footer"><b>S.</b>实证避坑 · 实证方法精讲<br>从识别逻辑出发，理解模型、数据与证据。</div>
+</article></div>
+
+<button class="back" id="backTop" aria-label="返回顶部">↑</button>
+<script>
+(function(){
+ const bar=document.getElementById('progressBar'),back=document.getElementById('backTop');
+ const links=[...document.querySelectorAll('#toc a')];
+ const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ function update(){
+  const d=document.documentElement,max=d.scrollHeight-innerHeight;
+  bar.style.width=(max>0?scrollY/max*100:0)+'%';
+  back.classList.toggle('show',scrollY>450);
+  let current=targets[0];targets.forEach(s=>{if(s.getBoundingClientRect().top<145)current=s});
+  links.forEach(a=>a.classList.toggle('active',current&&a.hash==='#'+current.id));
+ }
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+ back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));update();
+ function render(){
+  const el=document.getElementById('content');
+  if(window.marked){marked.setOptions({gfm:true,breaks:false});el.innerHTML=marked.parse(el.innerHTML);}
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);
+ }
+ // Markdown source is authored in the article container; convert once after libraries load.
+ window.addEventListener('load',()=>{
+  render();
+  setTimeout(()=>{
+    if(!window.MathJax||!window.MathJax.typesetPromise){
+      document.body.classList.add('no-math');
+      document.querySelectorAll('.math').forEach(el=>{
+        el.textContent=el.textContent.trim().replace(/^\$\$|\$\$$/g,'').trim();
+      });
+    }
+  },6500);
+ });
+})();
+</script>
+</body></html>
